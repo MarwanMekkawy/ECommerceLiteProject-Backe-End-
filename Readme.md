@@ -235,6 +235,8 @@ The current application workflows have been tested locally. Expanding automated 
 
 ## 🗺️ UPCOMING
 
+- ⚡ Caching for improved performance.
+- 🤖 Agentic AI integration.
 - ☸️ Introduce Kubernetes orchestration.
 - 📨 Evaluate RabbitMQ for asynchronous inter-service communication.
 - ⚙️ Add automated CI/CD pipelines.
