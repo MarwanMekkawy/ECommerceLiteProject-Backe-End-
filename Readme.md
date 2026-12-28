@@ -14,7 +14,7 @@
 |---|---|---|
 | 🔐 Identity Service | 🟢 **Completed** | — |
 | 📦 Product Service | 🟢 **Completed** | ⚡ Redis 🟡 **Ongoing** |
-| 🛒 Order Service | 🟢 **Completed** [![OrderService Tests](https://github.com/MarwanMekkawy/ECommerceLiteProject-Backe-End-/actions/workflows/order-service-ci.yml/badge.svg?branch=main)](https://github.com/MarwanMekkawy/ECommerceLiteProject-Backe-End-/actions/workflows/order-service-ci.yml) | — |
+| 🛒 Order Service | 🟢 **Completed** | [![OrderService Tests](https://github.com/MarwanMekkawy/ECommerceLiteProject-Backe-End-/actions/workflows/order-service-ci.yml/badge.svg?branch=main)](https://github.com/MarwanMekkawy/ECommerceLiteProject-Backe-End-/actions/workflows/order-service-ci.yml) |
 | 💳 Payment Service | 🟢 **Completed** | — |
 | 🔔 Notification Service | 🟢 **Completed** | — |
 | 🌐 API Gateway | 🟢 **Completed** | — |
