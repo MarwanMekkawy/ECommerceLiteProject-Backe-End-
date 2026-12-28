@@ -20,7 +20,6 @@
 | 🌐 API Gateway | 🟢 **Completed** | — |
 | 🐳 Dockerization | 🟢 **Completed** | — |
 | 🔗 Service Integration | 🟢 **Completed** | — |
-| ⚡ Redis | 🟡 **Ongoing** | — |
 | 🐇 RabbitMQ | 🔵 **Planned** | — |
 | ☸️ Kubernetes | 🔵 **Planned** | — |
 | 🤖 Agentic AI | 🔵 **Planned** | — |
