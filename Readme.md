@@ -8,7 +8,7 @@
 ![Mailjet](https://img.shields.io/badge/Mailjet-Email%20Service-FF6B35?style=flat&logo=maildotru&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-Cache-DC382D?style=flat&logo=redis&logoColor=white)
 
-**A microservices-based e-commerce backend built with .NET 8**, focused on maintainable architecture, secure APIs, and reliable distributed workflows.
+**A microservices-based e-commerce backend built with .NET 10**, focused on maintainable architecture, secure APIs, and reliable distributed workflows.
 > 💡 **Design Philosophy:** I deliberately prioritized simplicity in the business logic, keeping the domain focused on essential e-commerce requirements and avoiding unnecessary features and overengineering. The goal was to apply solid backend architecture and engineering principles without adding complexity where it wasn't needed.
 
 ## Migration History
@@ -34,6 +34,18 @@
 | 🤖 Agentic AI | 🔵 **Planned** | — |
 ---
 
+## 📑 Table of Contents
+
+- [Key Features](#-key-features)
+- [Architecture](#%EF%B8%8F-architecture)
+- [Services](#-services)
+- [Technology Stack](#-technology-stack)
+- [Business Workflows](#-important-business-workflows)
+- [Getting Started](#-getting-started)
+- [Testing](#-testing)
+- [Upcoming](#%EF%B8%8F-upcoming)
+- [Security](#-security--dependency-management)
+  
 ## ✨ Key Features
 
 - 🏛️ **Microservices Architecture** — Five services with clear responsibilities and separate databases.
@@ -159,7 +171,7 @@ The dependency direction keeps core business logic independent of infrastructure
 
 | Category | Technologies |
 |---|---|
-| Language & Framework | C#, .NET 8, ASP.NET Core |
+| Language & Framework | C#, .NET 10, ASP.NET Core |
 | API | GraphQL, Hot Chocolate, REST |
 | Architecture | Microservices, Clean / Onion Architecture, CQRS |
 | Data Access | SQL Server, Entity Framework Core, Repository, Unit of Work |
@@ -203,41 +215,56 @@ The dependency direction keeps core business logic independent of infrastructure
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### Docker Deployment
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+#### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)
 - Git
+- Environment configuration (`.env`)
+- Nginx configuration
 - Stripe and Mailjet credentials to test their integrations
 
-### Run Locally
+#### Published Docker Images
+
+All ECommerceLite services are published to [Docker Hub](https://hub.docker.com/u/marwanmekkawy).
+
+| Service | Docker Hub Image |
+| :--- | :--- |
+| API Gateway | [ecommercelite-gateway](https://hub.docker.com/r/marwanmekkawy/ecommercelite-gateway) |
+| Identity Service | [ecommercelite-identity](https://hub.docker.com/r/marwanmekkawy/ecommercelite-identity) |
+| Product Service | [ecommercelite-product](https://hub.docker.com/r/marwanmekkawy/ecommercelite-product) |
+| Order Service | [ecommercelite-order](https://hub.docker.com/r/marwanmekkawy/ecommercelite-order) |
+| Payment Service | [ecommercelite-payment](https://hub.docker.com/r/marwanmekkawy/ecommercelite-payment) |
+| Notification Service | [ecommercelite-notification](https://hub.docker.com/r/marwanmekkawy/ecommercelite-notification) |
+
+#### Image Versions
+
+| Tag | Framework |
+| :--- | :--- |
+| `1.0` | .NET 8 (legacy) |
+| `2.0` | .NET 10 |
+| `latest` | Currently points to `2.0` |
+
+#### Deploy Using Published Images
+
+The repository includes `EcommerceLite-Compose.yml`, a Docker Compose file configured to run the published Docker Hub images.
+
+**1. Configure the environment**
+
+Copy `.env.example` to `.env` and set the required environment variables. Make sure the Nginx configuration referenced by the Compose setup is also available.
+
+**2. Pull the images and start the services**
 
 ```bash
-git clone https://github.com/MarwanMekkawy/ECommerceLiteProject-Backe-End-
-cd ECommerceLiteProject
+docker compose -f EcommerceLite-Compose.yml --env-file .env up -d
 ```
 
-Configure the required environment variables using the repository's configuration and environment templates. Then run the application from the directory containing the Docker Compose file:
-
-```bash
-docker compose up --build -d
-```
-
-Check the running containers:
-
-```bash
-docker compose ps
-```
-
-The GraphQL endpoint is typically available at:
+The GraphQL endpoint is available at:
 
 ```text
 http://localhost/graphql
 ```
-
-The exact ports and configuration depend on the repository's Docker Compose and Nginx settings.
-
-> 🔒 Never commit credentials, production secrets, or `.env` files containing sensitive values.
 
 ## 🧪 Testing
 
@@ -253,8 +280,6 @@ The current application workflows have been tested locally. Expanding automated 
 - 📨 Evaluate RabbitMQ for asynchronous inter-service communication.
 - ⚙️ Add automated CI/CD pipelines.
 - 📊 Improve structured logging, monitoring, and observability.
-
-These are planned improvements, not claims about currently implemented functionality.
 
 ---
 
