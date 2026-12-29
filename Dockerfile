@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src
 
@@ -87,7 +87,7 @@ RUN dotnet publish "Gateway/Gateway.API/Gateway.API.csproj" -c Release -o /app/G
 # ============================================================
 # stage 2 [identity]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS identity
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS identity
 WORKDIR /appImage
 COPY --from=build /app/Identitypublish .
 ENV ASPNETCORE_URLS=http://+:7050
@@ -97,7 +97,7 @@ ENTRYPOINT [ "dotnet", "IdentityService.API.dll"]
 # ============================================================
 # stage 3 [Product]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS product
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS product
 WORKDIR /appImage
 COPY --from=build /app/Productpublish .
 ENV ASPNETCORE_URLS=http://+:7060
@@ -107,7 +107,7 @@ ENTRYPOINT [ "dotnet", "ProductService.API.dll"]
 # ============================================================
 # stage 4 [Order]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS order
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS order
 WORKDIR /appImage
 COPY --from=build /app/Orderpublish .
 ENV ASPNETCORE_URLS=http://+:7070
@@ -117,7 +117,7 @@ ENTRYPOINT [ "dotnet", "OrderService.API.dll"]
 # ============================================================
 # stage 5 [Payment]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS payment
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS payment
 WORKDIR /appImage
 COPY --from=build /app/Paymentpublish .
 ENV ASPNETCORE_URLS=http://+:7080
@@ -127,7 +127,7 @@ ENTRYPOINT [ "dotnet", "PaymentService.API.dll"]
 # ============================================================
 # stage 6 [Notification]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS notification
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS notification
 WORKDIR /appImage
 COPY --from=build /app/Notificationpublish .
 ENV ASPNETCORE_URLS=http://+:7090
@@ -135,9 +135,9 @@ EXPOSE 7090
 ENTRYPOINT [ "dotnet", "NotificationService.API.dll"]
 
 # ============================================================
-# stage 6 [Notification]
+# stage 7 [Gateway]
 # ============================================================
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS gateway
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS gateway
 WORKDIR /appImage
 COPY --from=build /app/Gatewaypublish .
 ENV ASPNETCORE_URLS=http://+:7000

@@ -19,7 +19,7 @@ services:
   # ============================================================================================================================
 
   identity:
-    image: ecommercelite-identity:1.0
+    image: ecommercelite-identity:2.0
 
     build:
       context: .
@@ -87,7 +87,7 @@ services:
   # ============================================================================================================================
 
   product:
-    image: ecommercelite-product:1.0
+    image: ecommercelite-product:2.0
 
     build:
       context: .
@@ -114,7 +114,7 @@ services:
   # ============================================================================================================================
 
   order:
-    image: ecommercelite-order:1.0
+    image: ecommercelite-order:2.0
 
     build:
       context: .
@@ -150,7 +150,7 @@ services:
   # ============================================================================================================================
 
   payment:
-    image: ecommercelite-payment:1.0
+    image: ecommercelite-payment:2.0
 
     build:
       context: .
@@ -189,7 +189,7 @@ services:
   # ============================================================================================================================
 
   notification:
-    image: ecommercelite-notification:1.0
+    image: ecommercelite-notification:2.0
 
     build:
       context: .
@@ -227,7 +227,7 @@ services:
   # ============================================================================================================================
 
   gateway:
-    image: ecommercelite-gateway:1.0
+    image: ecommercelite-gateway:2.0
 
     build:
       context: .
