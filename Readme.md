@@ -1,11 +1,20 @@
 # 🛒 ECommerceLite
 
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?style=flat&logo=microsoftsqlserver&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?style=flat&logo=docker&logoColor=white)
+![GraphQL](https://img.shields.io/badge/GraphQL-Enabled-E10098?style=flat&logo=graphql&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-Integration-635BFF?style=flat&logo=stripe&logoColor=white)
+![Mailjet](https://img.shields.io/badge/Mailjet-Email%20Service-FF6B35?style=flat&logo=maildotru&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-Cache-DC382D?style=flat&logo=redis&logoColor=white)
+
 **A microservices-based e-commerce backend built with .NET 8**, focused on maintainable architecture, secure APIs, and reliable distributed workflows.
 > 💡 **Design Philosophy:** I deliberately prioritized simplicity in the business logic, keeping the domain focused on essential e-commerce requirements and avoiding unnecessary features and overengineering. The goal was to apply solid backend architecture and engineering principles without adding complexity where it wasn't needed.
 
-🏗️ Microservices · 🧅 Clean Architecture · ⚡ CQRS · 🔗 GraphQL · 🐳 Docker · 💳 Stripe
+## Migration History
 
----
+![Originally .NET 8](https://img.shields.io/badge/Originally-.NET%208-6C757D?style=flat&logo=dotnet&logoColor=white)
+![Upgraded to .NET 10](https://img.shields.io/badge/Upgraded%20to-.NET%2010-512BD4?style=flat&logo=dotnet&logoColor=white)
 
 ## 🏗️ Project Status
 
@@ -247,6 +256,16 @@ The current application workflows have been tested locally. Expanding automated 
 
 These are planned improvements, not claims about currently implemented functionality.
 
+---
+
+## 🔒 Security & Dependency Management
+
+- **Vulnerability:** Microsoft.Bcl.Cryptography 10.0.2
+- **Severity:** 🔴 High
+- **Advisory:** [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)
+- **Status:** 🟡 Identified — Remediation Deferred
+
+> Identified during NuGet dependency auditing. Remediation has been deliberately deferred because the project is not yet deployed to production. The dependency will be updated before deployment.
 ---
 
 **ECommerceLite** is a portfolio project demonstrating practical backend engineering through service boundaries, layered architecture, API design, authentication, and distributed business workflows.
